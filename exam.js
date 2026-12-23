@@ -1,20 +1,58 @@
 // বিষয়, নম্বর ও ফলাফল হিসাব
 const PARTS = [['cq', 'CQ/লিখিত'], ['mcq', 'MCQ'], ['prac', 'ব্যবহারিক']];
 
-// ৯ম-১০ম বিজ্ঞান: [বিষয়, ফলাফলে যে নামে যুক্ত হবে, CQ পূর্ণ, পাস, MCQ পূর্ণ, পাস, ব্যবহারিক পূর্ণ, পাস]
-const SCIENCE = [
+// ৬ষ্ঠ–৮ম শ্রেণির সাধারণ বিষয়সমূহ
+const JUNIOR = [
+  ['বাংলা ১ম পত্র', 'বাংলা', 70, 23, 30, 10, 0, 0],
+  ['বাংলা ২য় পত্র', 'বাংলা', 50, 17, 0, 0, 0, 0],
+  ['ইংরেজি ১ম পত্র', 'ইংরেজি', 100, 33, 0, 0, 0, 0],
+  ['ইংরেজি ২য় পত্র', 'ইংরেজি', 50, 17, 0, 0, 0, 0],
+  ['গণিত', '', 70, 23, 30, 10, 0, 0],
+  ['বিজ্ঞান', '', 70, 23, 30, 10, 0, 0],
+  ['বাংলাদেশ ও বিশ্বপরিচয়', '', 70, 23, 30, 10, 0, 0],
+  ['ধর্ম ও নৈতিক শিক্ষা', '', 70, 23, 30, 10, 0, 0],
+  ['তথ্য ও যোগাযোগ প্রযুক্তি', '', 0, 0, 25, 8, 25, 8]
+];
+
+// ৯ম-১০ম সাধারণ বিষয় (সবার জন্য কমন)
+const COMMON_9_10 = [
   ['বাংলা ১ম পত্র', 'বাংলা', 70, 23, 30, 10, 0, 0],
   ['বাংলা ২য় পত্র', 'বাংলা', 70, 23, 30, 10, 0, 0],
   ['ইংরেজি ১ম পত্র', 'ইংরেজি', 100, 33, 0, 0, 0, 0],
   ['ইংরেজি ২য় পত্র', 'ইংরেজি', 100, 33, 0, 0, 0, 0],
   ['গণিত', '', 70, 23, 30, 10, 0, 0],
+  ['ধর্ম ও নৈতিক শিক্ষা', '', 70, 23, 30, 10, 0, 0],
+  ['তথ্য ও যোগাযোগ প্রযুক্তি', '', 0, 0, 25, 8, 25, 8]
+];
+
+// ৯ম-১০ম বিজ্ঞান: [বিষয়, ফলাফলে যে নামে যুক্ত হবে, CQ পূর্ণ, পাস, MCQ পূর্ণ, পাস, ব্যবহারিক পূর্ণ, পাস]
+const SCIENCE = [
+  ...COMMON_9_10,
   ['পদার্থবিজ্ঞান', '', 50, 17, 25, 8, 25, 8],
   ['রসায়ন', '', 50, 17, 25, 8, 25, 8],
   ['জীববিজ্ঞান', '', 50, 17, 25, 8, 25, 8],
   ['উচ্চতর গণিত', '', 50, 17, 25, 8, 25, 8],
-  ['বাংলাদেশ ও বিশ্বপরিচয়', '', 70, 23, 30, 10, 0, 0],
-  ['ধর্ম ও নৈতিক শিক্ষা', '', 70, 23, 30, 10, 0, 0],
-  ['তথ্য ও যোগাযোগ প্রযুক্তি', '', 0, 0, 25, 8, 25, 8]
+  ['বাংলাদেশ ও বিশ্বপরিচয়', '', 70, 23, 30, 10, 0, 0]
+];
+
+// ৯ম-১০ম মানবিক বিভাগ
+const HUMANITIES = [
+  ...COMMON_9_10,
+  ['সাধারণ বিজ্ঞান', '', 70, 23, 30, 10, 0, 0],
+  ['বাংলাদেশের ইতিহাস ও বিশ্বসভ্যতা', '', 70, 23, 30, 10, 0, 0],
+  ['ভূগোল ও পরিবেশ', '', 70, 23, 30, 10, 0, 0],
+  ['পৌরনীতি ও নাগরিকতা', '', 70, 23, 30, 10, 0, 0],
+  ['কৃষিশিক্ষা', '', 50, 17, 25, 8, 25, 8]
+];
+
+// ৯ম-১০ম ব্যবসায় শিক্ষা বিভাগ
+const BUSINESS = [
+  ...COMMON_9_10,
+  ['সাধারণ বিজ্ঞান', '', 70, 23, 30, 10, 0, 0],
+  ['হিসাববিজ্ঞান', '', 70, 23, 30, 10, 0, 0],
+  ['ফিন্যান্স ও ব্যাংকিং', '', 70, 23, 30, 10, 0, 0],
+  ['ব্যবসায় উদ্যোগ', '', 70, 23, 30, 10, 0, 0],
+  ['কৃষিশিক্ষা', '', 50, 17, 25, 8, 25, 8]
 ];
 
 function grade(percent) {
@@ -139,16 +177,16 @@ function examStore(db) {
   }
 
   function result(filter) {
-      const list = subjects(filter);
-      const get = db.prepare('SELECT subject_id, cq, mcq, prac FROM marks WHERE session = ? AND exam = ? AND student_id = ?');
-      return rank(students(filter).map((s) => {
-        const marks = Object.fromEntries(get.all(filter.session, filter.exam, s.id).map((m) => [m.subject_id, m]));
-        const r = list.length ? studentResult(list, marks, s.fourth) : { complete: false };
-        return {
-          id: s.id, roll: s.roll, section: s.section, name: s.name_bn, father: s.father, mother: s.mother,
-          registration: s.registration, ...r
-        };
-      }));
+    const list = subjects(filter);
+    const get = db.prepare('SELECT subject_id, cq, mcq, prac FROM marks WHERE session = ? AND exam = ? AND student_id = ?');
+    return rank(students(filter).map((s) => {
+      const marks = Object.fromEntries(get.all(filter.session, filter.exam, s.id).map((m) => [m.subject_id, m]));
+      const r = list.length ? studentResult(list, marks, s.fourth) : { complete: false };
+      return {
+        id: s.id, roll: s.roll, section: s.section, name: s.name_bn, father: s.father, mother: s.mother,
+        registration: s.registration, ...r
+      };
+    }));
   }
 
   // উত্তীর্ণের তালিকা: ফলাফলের সাথে আগে উত্তীর্ণ হয়েছে কি না
@@ -201,45 +239,52 @@ function examStore(db) {
     addSubject,
     addScience(cls) {
       for (const [name, combine, a, b, c, d, e, f] of SCIENCE) {
-        addSubject({ class: cls, grp: 'বিজ্ঞান', name, combine, cq_full: a, cq_pass: b, mcq_full: c, mcq_pass: d, prac_full: e, prac_pass: f });
-      }
-    },
-    removeSubject(id) {
-      db.prepare('DELETE FROM marks WHERE subject_id = ?').run(Number(id));
-      db.prepare('DELETE FROM subjects WHERE id = ?').run(Number(id));
-    },
-
-    sheet(filter) {
-      const get = db.prepare('SELECT cq, mcq, prac FROM marks WHERE session = ? AND exam = ? AND student_id = ? AND subject_id = ?');
-      return students(filter).map((s) => ({
-        id: s.id, roll: s.roll, name: s.name_bn,
-        marks: { ...get.get(filter.session, filter.exam, s.id, Number(filter.subject)) }
-      }));
-    },
-
-    saveMarks({ session, exam, subject, rows }) {
-      const s = db.prepare('SELECT * FROM subjects WHERE id = ?').get(Number(subject));
-      if (!s || !session || !exam) return { ok: false, error: 'বিষয় ও পরীক্ষা বেছে নিন।' };
-      const clean = [];
-      for (const row of rows) {
-        const values = [];
-        for (const [part, label] of PARTS) {
-          const raw = String(row[part] ?? '').trim();
-          const value = raw === '' || !s[part + '_full'] ? null : Number(raw);
-          if (value !== null && !(value >= 0 && value <= s[part + '_full'])) {
-            return { ok: false, error: `রোল ${row.roll}: ${label} ০ থেকে ${s[part + '_full']} এর মধ্যে দিন।` };
-          }
-          values.push(value);
-        }
-        clean.push([session, exam, row.id, s.id, ...values]);
-      }
-      const statement = db.prepare('INSERT OR REPLACE INTO marks VALUES (?,?,?,?,?,?,?)');
-      db.exec('BEGIN');
-      for (const values of clean) statement.run(...values);
-      db.exec('COMMIT');
-      return { ok: true };
-    }
-  };
+addSubject({ class: cls, grp: 'বিজ্ঞান', name, combine, cq_full: a, cq_pass: b, mcq_full: c, mcq_pass: d, prac_full: e, prac_pass: f });
 }
-
-module.exports = { examStore, studentResult, rank, SCIENCE };
+},
+addPreset({ cls, grp }) {
+const map = { 'বিজ্ঞান': SCIENCE, 'মানবিক': HUMANITIES, 'ব্যবসায় শিক্ষা': BUSINESS };
+const list = ['6', '7', '8'].includes(String(cls)) ? JUNIOR : map[grp];
+if (!list) return { ok: false, error: 'এই শ্রেণি বা বিভাগের প্রিসেট নেই।' };
+const targetGrp = ['6', '7', '8'].includes(String(cls)) ? '' : grp;
+for (const [name, combine, a, b, c, d, e, f] of list) {
+addSubject({ class: cls, grp: targetGrp, name, combine, cq_full: a, cq_pass: b, mcq_full: c, mcq_pass: d, prac_full: e, prac_pass: f });
+}
+return { ok: true };
+},
+removeSubject(id) {
+db.prepare('DELETE FROM marks WHERE subject_id = ?').run(Number(id));
+db.prepare('DELETE FROM subjects WHERE id = ?').run(Number(id));
+},
+sheet(filter) {
+const get = db.prepare('SELECT cq, mcq, prac FROM marks WHERE session = ? AND exam = ? AND student_id = ? AND subject_id = ?');
+return students(filter).map((s) => ({
+id: s.id, roll: s.roll, name: s.name_bn,
+marks: { ...get.get(filter.session, filter.exam, s.id, Number(filter.subject)) }
+}));
+},
+saveMarks({ session, exam, subject, rows }) {
+const s = db.prepare('SELECT * FROM subjects WHERE id = ?').get(Number(subject));
+if (!s || !session || !exam) return { ok: false, error: 'বিষয় ও পরীক্ষা বেছে নিন।' };
+const clean = [];
+for (const row of rows) {
+const values = [];
+for (const [part, label] of PARTS) {
+const raw = String(row[part] ?? '').trim();
+const value = raw === '' || !s[part + '_full'] ? null : Number(raw);
+if (value !== null && !(value >= 0 && value <= s[part + '_full'])) {
+return { ok: false, error: রোল ${row.roll}: ${label} ০ থেকে ${s[part + '_full']} এর মধ্যে দিন। };
+}
+values.push(value);
+}
+clean.push([session, exam, row.id, s.id, ...values]);
+}
+const statement = db.prepare('INSERT OR REPLACE INTO marks VALUES (?,?,?,?,?,?,?)');
+db.exec('BEGIN');
+for (const values of clean) statement.run(...values);
+db.exec('COMMIT');
+return { ok: true };
+}
+};
+}
+module.exports = { examStore, studentResult, rank, SCIENCE, JUNIOR, HUMANITIES, BUSINESS };

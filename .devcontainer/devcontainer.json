@@ -1,0 +1,9 @@
+{
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:24-bookworm",
+  "features": {
+    "ghcr.io/devcontainers/features/desktop-lite:1": {}
+  },
+  "forwardPorts": [6080],
+  "portsAttributes": { "6080": { "label": "desktop" } },
+  "postCreateCommand": "sudo apt-get update && sudo apt-get install -y libnss3 libgtk-3-0 libgbm1 libasound2 fonts-noto-core && npm install"
+}

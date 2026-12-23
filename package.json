@@ -1,0 +1,20 @@
+{
+  "name": "school-result",
+  "version": "1.0.0",
+  "description": "School result software",
+  "author": "Jillur",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --publish never"
+  },
+  "devDependencies": {
+    "electron": "latest",
+    "electron-builder": "latest"
+  },
+  "build": {
+    "appId": "com.example.schoolresult",
+    "productName": "School Result",
+    "win": { "target": "nsis" }
+  }
+}

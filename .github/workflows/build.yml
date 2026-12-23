@@ -1,0 +1,17 @@
+name: Build
+on: workflow_dispatch
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - run: npm install
+      - run: npm run dist
+      - uses: actions/upload-artifact@v6
+        with:
+          name: installer
+          path: dist/*.exe
+          retention-days: 5
